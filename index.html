@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Felix Douven — Mechatronics Engineer</title>
 <meta name="description" content="Portfolio of Felix Douven, mechatronics engineer in Eindhoven. System design, embedded electronics, CAD and data analysis.">
@@ -11,200 +13,16 @@
 <meta property="og:image:height" content="627">
 <!--
   HOW TO EDIT
-  1. Projects: edit the PROJECTS list in the <script> at the bottom.
+  1. Projects: edit the PROJECTS list in js/main.js.
      featured:true  → big card under "Selected work"
      featured:false → row in the "More projects" list
   2. Images live in /pictures next to this file (same paths as the old site).
      A missing image shows its expected filename instead of a broken icon.
   3. Colours: CSS variables under :root (--ac is the accent).
-  No build step — upload index.html + pictures/ (and cv/) to GitHub Pages.
+  No build step — upload index.html + css/ js/ fonts/ pictures/ (and cv/) to GitHub Pages.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#EFEEE9; --sf:#F8F7F3; --fg:#141413; --mu:#5F5E58; --ln:#D2D0C8; --ac:#E8501E;
-  --sans:'Archivo',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --pad:clamp(20px,4vw,48px); --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-body.panel-open{overflow:hidden}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--ac)}
-::selection{background:var(--ac);color:#fff}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.wrap{max-width:1320px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
-.mu{color:var(--mu)}
-.sq{width:10px;height:10px;background:var(--ac);display:block;flex:none}
-
-/* header */
-.site-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--fg)}
-.site-header .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;font-size:15px;letter-spacing:-.01em}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:12px}
-
-/* buttons */
-.btn{display:inline-block;padding:14px 20px;border:1px solid var(--fg);font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.btn:hover{background:var(--fg);color:var(--bg)}
-.btn--solid{background:var(--fg);color:var(--bg)}
-.btn--solid:hover{background:var(--ac);border-color:var(--ac);color:#fff}
-.btn--sm{padding:7px 12px;font-size:12px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-
-/* hero */
-.hero{padding-top:clamp(48px,8vw,112px)}
-.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:12px;letter-spacing:.08em;margin-bottom:clamp(20px,3vw,36px)}
-.hero h1{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(64px,16.5vw,236px);line-height:.84;letter-spacing:-.035em}
-.hero h1 span{display:block}
-.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,80px);align-items:end;margin-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
-.lede{margin:0 0 32px;font-size:clamp(22px,2.4vw,32px);line-height:1.28;letter-spacing:-.01em;max-width:24em;text-wrap:pretty}
-.tblock{margin:0;border:1px solid var(--fg);font-size:15px;line-height:1.4}
-.tblock > div{display:grid;grid-template-columns:118px minmax(0,1fr)}
-.tblock > div + div{border-top:1px solid var(--fg)}
-.tblock dt{padding:12px 14px;border-right:1px solid var(--fg);font-size:11px;letter-spacing:.08em}
-.tblock dd{margin:0;padding:12px 14px}
-.tblock-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 14px;border:1px solid var(--fg);border-top:0;font-size:10.5px;letter-spacing:.08em}
-.ruler{height:14px;border-bottom:1px solid var(--fg);background-image:repeating-linear-gradient(to right,var(--fg) 0 1px,transparent 1px 100px),repeating-linear-gradient(to right,var(--fg) 0 1px,transparent 1px 10px);background-size:100% 14px,100% 6px;background-repeat:no-repeat;background-position:0 100%,0 100%}
-
-/* sections */
-.section{scroll-margin-top:72px;padding-top:clamp(80px,11vw,160px)}
-#work{padding-top:clamp(64px,9vw,128px)}
-#about{padding-bottom:clamp(80px,11vw,160px)}
-.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--fg);padding-top:18px;margin-bottom:clamp(32px,5vw,56px)}
-.shead-l{display:flex;align-items:baseline;gap:18px}
-.num{font-family:var(--mono);font-size:13px}
-.shead h2{margin:0;font-weight:700;font-stretch:125%;font-size:clamp(30px,4.2vw,56px);letter-spacing:-.025em;line-height:1}
-.shead-r{font-size:12px;letter-spacing:.08em}
-
-/* figures */
-.fig{position:relative;margin:0;aspect-ratio:4/3;background:var(--sf);overflow:hidden}
-.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.fig-tag{position:absolute;top:12px;left:12px;z-index:1;background:var(--bg);color:var(--fg);padding:4px 7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
-.fig.is-empty img{display:none}
-.fig.is-empty::after{content:attr(data-ph);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;border:1px dashed var(--ln);font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mu);word-break:break-all}
-
-/* featured cards */
-.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(48px,6vw,72px) clamp(24px,3vw,40px)}
-.card{display:flex;flex-direction:column;gap:16px}
-.card:hover{color:inherit}
-.card:hover .fig img{transform:scale(1.025)}
-.card:hover .card-title,.card:hover .card-go{color:var(--ac)}
-.card-body{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--fg);padding-top:14px}
-.card-meta{display:flex;justify-content:space-between;gap:16px;font-size:12px}
-.card-title{font-weight:700;font-stretch:115%;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-.02em;transition:color .2s}
-.card-sum{font-size:17px;line-height:1.45;max-width:34em;text-wrap:pretty}
-.card-tags{font-size:12px}
-
-/* more projects */
-.more{margin-top:clamp(64px,8vw,104px);border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
-.more-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.more-toggle-l{display:flex;align-items:baseline;gap:18px}
-.more-toggle h3{margin:0;font-weight:700;font-stretch:125%;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;transition:color .2s}
-.more-toggle:hover h3{color:var(--ac)}
-.more-toggle-r{display:flex;align-items:center;gap:16px;font-size:12px}
-.more-sign{width:40px;height:40px;border:1px solid var(--fg);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:20px;transition:transform .35s var(--ease),background .2s,color .2s}
-.more-toggle:hover .more-sign{background:var(--fg);color:var(--bg)}
-.more.is-open .more-sign{transform:rotate(45deg)}
-.more-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.more.is-open .more-panel{grid-template-rows:1fr}
-.more-inner{overflow:hidden;min-height:0}
-.reg{list-style:none;margin:0;padding:0}
-.reg-row{display:grid;grid-template-columns:56px minmax(0,1.5fr) minmax(0,1fr) 72px;gap:8px 24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--ln)}
-.reg-row:hover{color:inherit}
-.reg-row:hover .reg-title,.reg-row:hover .reg-go{color:var(--ac)}
-.reg-title{display:block;font-size:clamp(19px,1.8vw,24px);font-weight:600;letter-spacing:-.01em;transition:color .2s}
-.reg-sum{display:block;margin-top:6px;font-size:16px;line-height:1.45;color:var(--mu);text-wrap:pretty}
-.reg-tags{font-size:12px}
-.reg-go{font-size:12px;text-align:right}
-.more-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:20px 0 24px;border-top:1px solid var(--ln);font-size:12px;letter-spacing:.06em}
-@media (max-width:760px){
-  .reg-row{grid-template-columns:40px minmax(0,1fr)}
-  .reg-tags,.reg-go{grid-column:2;text-align:left}
-  .more-toggle-r .label{display:none}
-}
-
-/* experience */
-.xp{border-bottom:1px solid var(--fg)}
-.xp-row{display:grid;grid-template-columns:clamp(64px,10vw,140px) minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--ln)}
-.xp-yr{display:flex;align-items:center;gap:8px;align-self:start;font-family:var(--mono);font-size:14px;padding-top:4px;padding-left:16px}
-.xp-yr--now{padding-left:0}
-.xp-yr--now .sq{width:8px;height:8px}
-.xp-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px}
-.xp-role{flex:1 1 340px;font-size:clamp(19px,1.8vw,24px);font-weight:600;letter-spacing:-.01em}
-.xp-role em{font-style:normal;font-weight:400;color:var(--mu)}
-.xp-org{flex:1 1 220px;font-size:17px}
-.xp-loc{flex:0 0 120px;font-size:12px}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px clamp(24px,3vw,40px)}
-.sk{border-top:3px solid var(--fg)}
-.sk-h{display:flex;align-items:baseline;gap:12px;padding:16px 0 14px}
-.sk-h span{font-family:var(--mono);font-size:12px;color:var(--mu)}
-.sk-h h3{margin:0;font-weight:700;font-stretch:125%;font-size:22px;letter-spacing:-.015em}
-.sk ul{list-style:none;margin:0;padding:0;font-size:17px}
-.sk li{padding:11px 0;border-top:1px solid var(--ln)}
-
-/* about */
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(36px,5vw,80px);align-items:start}
-.about .fig{aspect-ratio:4/5;max-width:440px;width:100%}
-.about-copy{display:flex;flex-direction:column;gap:28px;max-width:640px}
-.about-lede{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.015em;text-wrap:pretty}
-.about-body{margin:0;font-size:18px;line-height:1.6;text-wrap:pretty}
-.principles{border-top:1px solid var(--fg);padding-top:16px}
-.principles > span{display:block;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
-.principles ol{list-style:none;margin:0;padding:0}
-.principles li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--ln);font-size:18px}
-.principles li span{font-family:var(--mono);font-size:13px;padding-top:3px;color:var(--mu)}
-
-/* contact */
-.contact{scroll-margin-top:72px;background:var(--fg);color:var(--bg)}
-.contact .wrap{padding-top:clamp(72px,10vw,140px);padding-bottom:28px}
-.contact-k{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(24px,4vw,40px);font-size:12px;letter-spacing:.08em}
-.contact h2{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(52px,11vw,168px);line-height:.88;letter-spacing:-.035em}
-.contact-mail{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:clamp(22px,3vw,40px);letter-spacing:-.01em;border-bottom:2px solid var(--ac);padding-bottom:6px;word-break:break-all}
-.contact .row{margin-top:40px}
-.contact .btn{border-color:var(--bg)}
-.contact .btn:hover{background:var(--bg);color:var(--fg)}
-.contact-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(72px,10vw,140px);padding-top:18px;border-top:1px solid var(--bg);font-size:11.5px;letter-spacing:.08em}
-
-/* project panel */
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,10,9,.5);opacity:0;pointer-events:none;transition:opacity .35s ease}
-.panel{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(700px,100vw);background:var(--bg);color:var(--fg);border-left:1px solid var(--fg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(101%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
-body.panel-open .scrim{opacity:1;pointer-events:auto}
-body.panel-open .panel{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
-.pbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--fg);display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding-left:clamp(20px,4vw,40px);font-size:12px}
-.pbar-btns{display:flex;height:100%}
-.pbtn{width:56px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--fg);font-size:16px}
-.pbtn:hover{background:var(--fg);color:var(--bg)}
-.pclose{display:flex;align-items:center;padding:0 20px;border-left:1px solid var(--fg);font-size:12px}
-.pclose:hover{background:var(--ac);color:#fff}
-.pbody{padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px) 64px;display:flex;flex-direction:column;gap:28px}
-.p-meta{display:block;font-size:12px;margin-bottom:14px}
-.pbody h2{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(32px,5vw,52px);line-height:.95;letter-spacing:-.03em}
-.pbody .fig{aspect-ratio:16/10}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
-.stat{border-top:3px solid var(--ac);padding-top:12px}
-.stat b{display:block;font-weight:800;font-stretch:125%;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.03em}
-.stat span{display:block;margin-top:8px;font-size:16px;color:var(--mu)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--fg);border:1px solid var(--fg)}
-.fact{background:var(--bg);padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:16px}
-.fact span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
-.prow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 20px;border-top:1px solid var(--ln);padding-top:16px}
-.prow > span{font-size:12px;padding-top:4px}
-.prow p{margin:0;font-size:17px;line-height:1.6;text-wrap:pretty}
-@media (max-width:520px){.prow{grid-template-columns:1fr}}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.001ms!important}
-}
-</style>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
@@ -265,7 +83,7 @@ body.panel-open .panel{transform:none;visibility:visible;transition:transform .5
           <ul class="reg" id="register"></ul>
           <div class="more-foot mono mu">
             <span>Code &amp; smaller experiments</span>
-            <a href="https://github.com/Flexiis" target="_blank" rel="noopener">github.com/Flexiis ↗</a>
+            <a href="https://github.com/Flexiis" target="_blank" rel="noopener noreferrer">github.com/Flexiis ↗</a>
           </div>
         </div>
       </div>
@@ -327,7 +145,7 @@ body.panel-open .panel{transform:none;visibility:visible;transition:transform .5
     <div class="shead"><div class="shead-l"><span class="num">04</span><h2>About</h2></div></div>
     <div class="about">
       <figure class="fig" data-ph="pictures/headshot.jpg">
-        <img src="pictures/headshot.jpg" alt="Felix Douven" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+        <img src="pictures/headshot.jpg" alt="Felix Douven" loading="lazy">
       </figure>
       <div class="about-copy">
         <p class="about-lede">I like the hard part of a project: deciding what the system has to do before anyone starts drawing it.</p>
@@ -350,8 +168,8 @@ body.panel-open .panel{transform:none;visibility:visible;transition:transform .5
       <h2>Let's talk.</h2>
       <a class="contact-mail" href="mailto:felix@quaternionic.net">felix@quaternionic.net</a>
       <div class="row">
-        <a class="btn" href="https://www.linkedin.com/in/felixdouven/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/Flexiis" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/felixdouven/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/Flexiis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="btn" href="cv/">CV ↗</a>
       </div>
       <div class="contact-foot mono"><span>© 2026 Felix Douven</span><span>Drawn in Eindhoven · Rev. 2026.12</span></div>
@@ -372,219 +190,6 @@ body.panel-open .panel{transform:none;visibility:visible;transition:transform .5
   <div class="pbody" id="panel-body"></div>
 </aside>
 
-<script>
-/* ============ EDIT YOUR PROJECTS HERE ============
-   featured  true = big card in "Selected work", false = row in "More projects"
-   image     path relative to this file ("" = no image)
-   stats     big numbers shown in the detail panel (optional)
-   links     e.g. [["GitHub", "https://github.com/..."], ["Demo", "https://..."]] (optional)
-   Panel order and ← → navigation follow this list. */
-const PROJECTS = [
-  {
-    id: "igt", featured: true,
-    title: "Image Guided Therapy System",
-    cardMeta: "Philips N.V. · 2022",
-    meta: "Philips N.V. · Innovation · Best · 2022",
-    summary: "First physical mockup of Philips' next-generation IGT system — used to secure early-stage funding.",
-    tags: ["SolidWorks", "MATLAB", "FEM"],
-    image: "pictures/Philips_IGT-System.jpg",
-    facts: { Role: "Engineer, internship", Tools: "SolidWorks, MATLAB, FEM" },
-    sections: [
-      ["Context", "Philips' innovation department needed a first physical mockup of its next-generation Image Guided Therapy system — something stakeholders could see and judge before committing budget."],
-      ["What I did", "Led the CAD assembly in SolidWorks and ran the MATLAB simulations. Used FEM to optimise the structure for manufacturability, and chose cost-effective parts wherever the loads allowed."],
-      ["Result", "A working prototype that was used to secure early-stage stakeholder funding."]
-    ]
-  },
-  {
-    id: "gas-recycler", featured: true,
-    title: "Gas Recycler for a Nanoprinter",
-    cardMeta: "VSParticle B.V. · 2023",
-    meta: "VSParticle B.V. · Delft · 2023",
-    summary: "Closed-loop recycling for an electrocatalysis nanoprinter. Gas reuse went from 0% to 88%.",
-    tags: ["Python", "C++", "PCB"],
-    image: "pictures/VSParticle_Gas-Recycler.jpg",
-    stats: [["88%", "gas reuse, up from 0%"], ["€70K", "saved per unit, per year"]],
-    facts: { Role: "System design engineer, graduation internship", Tools: "Python, C++, PCB design" },
-    sections: [
-      ["Context", "VSParticle's nanoprinter uses process gas for electrocatalysis — and none of it was being reused."],
-      ["What I did", "Designed the system architecture for a closed-loop recycler and built the working prototype: PCB design with an EMC-proof electrical layout, C++ on the embedded side, and Python scripts that automated the test procedure."],
-      ["Result", "Gas reuse went from 0% to 88%, saving around €70K per unit per year. Manual work during testing dropped to nearly zero."]
-    ]
-  },
-  {
-    id: "auv", featured: true,
-    title: "Autonomous Underwater Vehicle",
-    cardMeta: "Team project",
-    meta: "Team project",
-    summary: "Led electrical and system design — power, sensing and leak detection on a single PCB.",
-    tags: ["PCB", "Power electronics", "Systems"],
-    image: "pictures/AUV.jpg",
-    facts: { Role: "Electrical & system design lead", Tools: "PCB design, power electronics" },
-    sections: [
-      ["Context", "An underwater vehicle has to manage power, sensing and water ingress inside a sealed hull, with nobody on board to intervene."],
-      ["What I did", "Led the electrical and system design, and defined the constraints the rest of the team designed against. Designed the PCB that handles leak detection, power electronics and sensor processing."]
-    ]
-  },
-  {
-    id: "home-server", featured: true,
-    title: "Containerised Home Server",
-    cardMeta: "Personal · Ongoing",
-    meta: "Personal project · Ongoing",
-    summary: "Self-hosted Linux services in Docker, now moving into a 10-inch rack.",
-    tags: ["Linux", "Docker", "Networking"],
-    image: "pictures/homelab-rack-studio-light-800.webp",
-    facts: { Role: "Solo build", Tools: "Linux, Docker, Python" },
-    sections: [
-      ["What I did", "Built a Linux server running multiple Docker services: a scraper that watches rental sites and pushes matching listings to my phone the moment they appear, network-wide ad-blocking, and NAS storage."],
-      ["Now", "Moving the whole setup into a 10-inch rack."]
-    ]
-  },
-  {
-    id: "sensor-classification", featured: false,
-    title: "Sensor Data Classification",
-    meta: "Machine learning project",
-    summary: "Machine-learning models that classify sensor data — 96.22% accuracy.",
-    tags: ["Python", "TensorFlow", "ML"],
-    image: "pictures/Data_Scatterplot.jpg",
-    stats: [["96.22%", "classification accuracy"]],
-    facts: { Role: "Led model development", Tools: "Python, TensorFlow" },
-    sections: [
-      ["What I did", "Led the development of machine-learning models for sensor data classification. Compared and tuned SVM, Random Forest and Extra Trees classifiers."],
-      ["Result", "96.22% accuracy on the classification task."]
-    ]
-  },
-  {
-    id: "housing-scraper", featured: false,
-    title: "Automated Housing Scraper",
-    meta: "Personal project",
-    summary: "Real-time rental-site monitor that pushes matching listings straight to my phone.",
-    tags: ["Python", "Web scraping", "Automation"],
-    image: "",
-    facts: { Role: "Solo build", Tools: "Python, Telegram / Discord" },
-    sections: [
-      ["What I did", "Built an autonomous, real-time scraper that monitors multiple rental sites and filters new listings against custom criteria."],
-      ["Result", "Matching listings are pushed to my phone via Telegram/Discord the moment they appear — a first-mover advantage in a tight rental market."]
-    ]
-  }
-];
-
-(() => {
-  const N = PROJECTS.length;
-  const pad = n => String(n).padStart(2, "0");
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fig = (p, tag) => p.image
-    ? `<figure class="fig" data-ph="${esc(p.image)}">${tag ? `<span class="fig-tag">${tag}</span>` : ""}<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentNode.classList.add('is-empty')"></figure>`
-    : "";
-
-  /* featured cards */
-  const featured = PROJECTS.map((p, i) => ({ p, i })).filter(x => x.p.featured);
-  document.getElementById("featured").innerHTML = featured.map(({ p, i }, k) => `
-    <a class="card" href="#${p.id}" data-project="${i}">
-      ${fig(p, `FIG. ${pad(k + 1)}`) || `<figure class="fig is-empty" data-ph="Image coming soon"><span class="fig-tag">FIG. ${pad(k + 1)}</span></figure>`}
-      <span class="card-body">
-        <span class="card-meta mono mu"><span>${pad(k + 1)} · ${esc(p.cardMeta || p.meta)}</span><span class="card-go">View →</span></span>
-        <span class="card-title">${esc(p.title)}</span>
-        <span class="card-sum">${esc(p.summary)}</span>
-        <span class="card-tags mono mu">${p.tags.map(esc).join(" / ")}</span>
-      </span>
-    </a>`).join("");
-
-  /* more projects register */
-  const others = PROJECTS.map((p, i) => ({ p, i })).filter(x => !x.p.featured);
-  const more = document.getElementById("more");
-  if (!others.length) more.remove();
-  else {
-    document.getElementById("more-count").textContent = pad(others.length);
-    document.getElementById("register").innerHTML = others.map(({ p, i }, k) => `
-      <li><a class="reg-row" href="#${p.id}" data-project="${i}">
-        <span class="num">${pad(featured.length + k + 1)}</span>
-        <span><span class="reg-title">${esc(p.title)}</span><span class="reg-sum">${esc(p.summary)}</span></span>
-        <span class="reg-tags mono mu">${p.tags.map(esc).join(" / ")}</span>
-        <span class="reg-go mono mu">View →</span>
-      </a></li>`).join("");
-    const toggle = document.getElementById("more-toggle");
-    const panelEl = document.getElementById("more-panel");
-    const label = document.getElementById("more-label");
-    const setMore = open => {
-      more.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", open);
-      panelEl.inert = !open;
-      label.textContent = open ? "Hide" : "Show all";
-    };
-    toggle.addEventListener("click", () => setMore(!more.classList.contains("is-open")));
-  }
-
-  /* detail panel */
-  const body = document.body;
-  const panel = document.getElementById("panel");
-  const pbody = document.getElementById("panel-body");
-  const count = document.getElementById("panel-count");
-  const closeBtn = document.getElementById("panel-close");
-  let cur = -1, lastFocus = null;
-
-  function render(p) {
-    const stats = (p.stats || []).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-    const facts = Object.entries(p.facts || {}).map(([k, v]) => `<div class="fact"><span>${esc(k)}</span>${esc(v)}</div>`).join("");
-    const rows = (p.sections || []).map(([k, v]) => `<div class="prow"><span class="mono mu">${esc(k)}</span><p>${esc(v)}</p></div>`).join("");
-    const links = (p.links || []).map(([k, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join("");
-    pbody.innerHTML = `
-      <div><span class="p-meta mono mu">${esc(p.meta)}</span><h2 id="panel-title">${esc(p.title)}</h2></div>
-      ${fig(p)}
-      ${stats ? `<div class="stats">${stats}</div>` : ""}
-      ${facts ? `<div class="facts">${facts}</div>` : ""}
-      ${rows}
-      ${links ? `<div class="row">${links}</div>` : ""}`;
-  }
-
-  function open(i) {
-    const wasOpen = body.classList.contains("panel-open");
-    cur = (i + N) % N;
-    const p = PROJECTS[cur];
-    render(p);
-    count.textContent = `Project ${pad(cur + 1)} / ${pad(N)}`;
-    panel.scrollTop = 0;
-    history.replaceState(null, "", "#" + p.id);
-    if (!wasOpen) {
-      lastFocus = document.activeElement;
-      body.classList.add("panel-open");
-      closeBtn.focus({ preventScroll: true });
-    }
-  }
-  function close() {
-    if (!body.classList.contains("panel-open")) return;
-    body.classList.remove("panel-open");
-    history.replaceState(null, "", location.pathname + location.search);
-    if (lastFocus) lastFocus.focus({ preventScroll: true });
-  }
-
-  document.addEventListener("click", e => {
-    const t = e.target.closest("[data-project]");
-    if (!t) return;
-    e.preventDefault();
-    open(+t.dataset.project);
-  });
-  document.getElementById("scrim").addEventListener("click", close);
-  closeBtn.addEventListener("click", close);
-  document.getElementById("panel-prev").addEventListener("click", () => open(cur - 1));
-  document.getElementById("panel-next").addEventListener("click", () => open(cur + 1));
-
-  document.addEventListener("keydown", e => {
-    if (!body.classList.contains("panel-open")) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowRight") open(cur + 1);
-    else if (e.key === "ArrowLeft") open(cur - 1);
-    else if (e.key === "Tab") {
-      const f = [...panel.querySelectorAll("a[href],button")];
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  /* deep link: index.html#gas-recycler opens that project */
-  const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
-  if (start >= 0) open(start);
-})();
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
