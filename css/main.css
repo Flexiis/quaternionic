@@ -49,6 +49,9 @@ img{display:block;max-width:100%}
 
 /* sections */
 .section{scroll-margin-top:72px;padding-top:clamp(80px,11vw,160px)}
+/* skip layout of off-screen sections until scrolled near (LCP); 'auto' keeps the last rendered height */
+.section,.contact{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.cv-off .section,.cv-off .contact{content-visibility:visible}
 #work{padding-top:clamp(64px,9vw,128px)}
 #about{padding-bottom:clamp(80px,11vw,160px)}
 .shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--fg);padding-top:18px;margin-bottom:clamp(32px,5vw,56px)}

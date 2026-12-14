@@ -215,4 +215,7 @@ const PROJECTS = [
   /* deep link: index.html#gas-recycler opens that project */
   const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
   if (start >= 0) open(start);
+
+  /* deep link: index.html#about — lay out every section (no content-visibility placeholders) so the jump lands right */
+  if (location.hash && document.getElementById(location.hash.slice(1))) document.documentElement.classList.add("cv-off");
 })();
