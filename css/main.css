@@ -2,6 +2,7 @@
   --bg:#EFEEE9; --sf:#F8F7F3; --fg:#141413; --mu:#5F5E58; --ln:#D2D0C8; --ac:#E8501E;
   --sans:'Archivo',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
   --pad:clamp(20px,4vw,48px); --ease:cubic-bezier(.2,.8,.2,1);
+  --hdr:61px; /* sticky header height; sections scroll to just below it */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -19,8 +20,11 @@ img{display:block;max-width:100%}
 .sq{width:10px;height:10px;background:var(--ac);display:block;flex:none}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--fg)}
+.site-header{position:sticky;top:0;z-index:20;min-height:var(--hdr);background:var(--bg);border-bottom:1px solid var(--fg)}
 .site-header .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px}
+/* nav wraps to 2 rows below 662px, 3 rows below 484px (measured with Archivo; re-measure if the nav changes) */
+@media (max-width:661px){:root{--hdr:87px}}
+@media (max-width:483px){:root{--hdr:110px}}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;font-size:15px;letter-spacing:-.01em}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:12px}
 
@@ -48,7 +52,7 @@ img{display:block;max-width:100%}
 .ruler{height:14px;border-bottom:1px solid var(--fg);background-image:repeating-linear-gradient(to right,var(--fg) 0 1px,transparent 1px 100px),repeating-linear-gradient(to right,var(--fg) 0 1px,transparent 1px 10px);background-size:100% 14px,100% 6px;background-repeat:no-repeat;background-position:0 100%,0 100%}
 
 /* sections */
-.section{scroll-margin-top:72px;padding-top:clamp(80px,11vw,160px)}
+.section{scroll-margin-top:calc(var(--hdr) + 12px);padding-top:clamp(80px,11vw,160px)}
 /* skip layout of off-screen sections until scrolled near (LCP); 'auto' keeps the last rendered height */
 .section,.contact{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .cv-off .section,.cv-off .contact{content-visibility:visible}
@@ -141,7 +145,7 @@ img{display:block;max-width:100%}
 .principles li span{font-family:var(--mono);font-size:13px;padding-top:3px;color:var(--mu)}
 
 /* contact */
-.contact{scroll-margin-top:72px;background:var(--fg);color:var(--bg)}
+.contact{scroll-margin-top:calc(var(--hdr) + 12px);background:var(--fg);color:var(--bg)}
 .contact .wrap{padding-top:clamp(72px,10vw,140px);padding-bottom:28px}
 .contact-k{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(24px,4vw,40px);font-size:12px;letter-spacing:.08em}
 .contact h2{margin:0;font-weight:800;font-stretch:125%;font-size:clamp(52px,11vw,168px);line-height:.88;letter-spacing:-.035em}
